@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ❤️</title>
+</head>
+<body>
+    <!-- Progress indicator -->
+    <div class="progress">
+        <div class="progress-dot active" data-scene="1"></div>
+        <div class="progress-dot" data-scene="2"></div>
+    </div>
+
+    <!-- Scene 1: Opening -->
+    <div class="scene scene-1 active">
+        <div class="content">
+            <h1 class="main-title">I Love You</h1>
+            <div class="heart-main" onclick="explodeHearts()">❤️</div>
+            <div class="love-letter">
+                This is more than just words...<br>
+                It's a feeling that fills every moment,<br>
+                a warmth that never fades,<br>
+                a promise that lasts forever.
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 2: Starry Night -->
+    <div class="scene scene-2">
+        <div class="moon"></div>
+        <div class="content">
+            <h1 class="main-title">Under The Stars</h1>
+            <div class="quote-box">
+                <div class="typewriter">You're my wish come true ✨</div>
+            </div>
+            <div class="love-letter">
+                Every star in the sky reminds me of a reason why I love you.<br>
+                Infinite, countless, and eternally shining.
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <button class="nav-btn" onclick="prevScene()">← Previous</button>
+        <button class="nav-btn" onclick="nextScene()">Next →</button>
+    </div>
+
+    <script>
+        let currentScene = 1;
+        const totalScenes = 2;
+        
+        const loveNotes = [
+            "Your smile lights up my world 😊",
+            "You make my heart skip a beat 💓",
+            "Every moment with you is magic ✨",
+            "You're my favorite person 🌟",
+            "I fall more in love every day 💖",
+            "You're my dream come true 🌈",
+            "Your laugh is my favorite sound 🎶",
+            "You complete me 🧩",
+            "Forever isn't long enough ♾️",
+            "You're my happy place 🏠",
+            "With you, I'm home ❤️",
+            "You're my everything 💝",
+            "My heart belongs to you 💕",
+            "You're the one I choose 💍",
+            "Always and forever 💗"
+        ];
+        
+        function nextScene() {
+            if (currentScene < totalScenes) {
+                document.querySelector(.scene-${currentScene}).classList.remove('active');
+                document.querySelector(.progress-dot[data-scene="${currentScene}"]).classList.remove('active');
+                currentScene++;
+                document.querySelector(.scene-${currentScene}).classList.add('active');
+                document.querySelector(.progress-dot[data-scene="${currentScene}"]).classList.add('active');
+                
+                if (currentScene === 2) createStars();
+            }
+        }
+        
+        function prevScene() {
+            if (currentScene > 1) {
+                document.querySelector(.scene-${currentScene}).classList.remove('active');
+                document.querySelector(.progress-dot[data-scene="${currentScene}"]).classList.remove('active');
+                currentScene--;
+                document.querySelector(.scene-${currentScene}).classList.add('active');
+                document.querySelector(.progress-dot[data-scene="${currentScene}"]).classList.add('active');
+            }
+        }
+        
+        function createFloatingElement(className, emoji, parent = document.body) {
+            const element = document.createElement('div');
+            element.className = className;
+            element.innerHTML = emoji;
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            if (className === 'heart' || className === 'butterfly') {
+                element.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+            }
+            parent.appendChild(element);
+            
+            setTimeout(() => element.remove(), 11000);
+        }
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 8000);
+        }
+        
+        function createStars() {
+            const scene2 = document.querySelector('.scene-2');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                scene2.appendChild(star);
+            }
+            
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const shootingStar = document.createElement('div');
+                    shootingStar.className = 'shooting-star';
+                    shootingStar.style.left = Math.random() * 100 + '%';
+                    shootingStar.style.top = Math.random() * 50 + '%';
+                    shootingStar.style.animationDelay = (i * 2) + 's';
+                    scene2.appendChild(shootingStar);
+                }, i * 2000);
+            }
+        }
+        
+        function explodeHearts() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'click-heart';
+                    heart.innerHTML = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = (Math.random() * 3 + 2) + 'rem';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 40);
+            }
+        }
+        
+        
+        document.body.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-btn') && !e.target.closest('.heart-main') && !e.target.closest('.envelope-container')) {
+                for (let i = 0; i < 10; i++) {
+                    const clickHeart = document.createElement('div');
+                    clickHeart.className = 'click-heart';
+                    clickHeart.innerHTML = ['❤️', '💕', '💖'][Math.floor(Math.random() * 3)];
+                    clickHeart.style.left = e.clientX + (Math.random() * 80 - 40) + 'px';
+                    clickHeart.style.top = e.clientY + (Math.random() * 80 - 40) + 'px';
+                    clickHeart.style.animationDelay = (i * 0.06) + 's';
+                    document.body.appendChild(clickHeart);
+                    
+                    setTimeout(() => clickHeart.remove(), 1500);
+                }
+            }
+        });
+        
+        // Continuous animations
+        setInterval(() => {
+            createFloatingElement('heart', ['❤️', '💕', '💖', '💗', '💝', '💓', '💞'][Math.floor(Math.random() * 7)]);
+        }, 600);
+        
+        setInterval(() => {
+            createFloatingElement('rose', '🌹');
+        }, 2500);
+        
+        setInterval(() => {
+            createFloatingElement('butterfly', '🦋');
+        }, 3000);
+        
+        setInterval(createParticle, 250);
+        
+        // Initial burst
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                createFloatingElement('heart', '❤️');
+                createParticle();
+            }, i * 100);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextScene();
+            if (e.key === 'ArrowLeft') prevScene();
+        });
+    </script>
+</body>
+  </html>
